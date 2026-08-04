@@ -10,8 +10,7 @@ function SearchBar({ search, onSearchChange }) {
         type="search"
         placeholder="Search products..."
         value={search}
-        onChange={(event) =>
-          onSearchChange(event.target.value)
+        onChange={(event) =>onSearchChange(event.target.value)
         }
       />
     </div>
