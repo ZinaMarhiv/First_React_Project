@@ -1,5 +1,3 @@
-import PropTypes from "prop-types";
-
 function CategoryFilter({ categoryOptions, selectedCategory, onCategoryChange }) {
   return (
     <div className="field-group">
@@ -23,15 +21,5 @@ function CategoryFilter({ categoryOptions, selectedCategory, onCategoryChange })
   );
 }
 
-CategoryFilter.propTypes = {
-  categoryOptions: PropTypes.arrayOf(
-    PropTypes.shape({
-      label: PropTypes.string.isRequired,
-      value: PropTypes.string.isRequired,
-    }),
-  ).isRequired,
-  onCategoryChange: PropTypes.func.isRequired,
-  selectedCategory: PropTypes.string.isRequired,
-};
 
 export default CategoryFilter;

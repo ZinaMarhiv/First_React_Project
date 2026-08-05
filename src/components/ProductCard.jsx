@@ -1,4 +1,4 @@
-import PropTypes from "prop-types";
+
 import { formatCurrency } from "../utils/products.js";
 
 function ProductCard({ product, isFavorite, onToggleFavorite }) {
@@ -47,19 +47,5 @@ function ProductCard({ product, isFavorite, onToggleFavorite }) {
   );
 }
 
-ProductCard.propTypes = {
-  isFavorite: PropTypes.bool.isRequired,
-  onToggleFavorite: PropTypes.func.isRequired,
-  product: PropTypes.shape({
-    category: PropTypes.string.isRequired,
-    description: PropTypes.string.isRequired,
-    id: PropTypes.number.isRequired,
-    image: PropTypes.string.isRequired,
-    inventoryStatus: PropTypes.string.isRequired,
-    price: PropTypes.number.isRequired,
-    rating: PropTypes.number.isRequired,
-    title: PropTypes.string.isRequired,
-  }).isRequired,
-};
 
 export default ProductCard;

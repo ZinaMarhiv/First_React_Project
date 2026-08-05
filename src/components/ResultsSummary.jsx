@@ -1,4 +1,4 @@
-import PropTypes from "prop-types";
+
 
 function ResultsSummary({
   favoriteCount,
@@ -30,13 +30,6 @@ function ResultsSummary({
   );
 }
 
-ResultsSummary.propTypes = {
-  favoriteCount: PropTypes.number.isRequired,
-  query: PropTypes.string.isRequired,
-  resultCount: PropTypes.number.isRequired,
-  selectedCategory: PropTypes.string.isRequired,
-  showFavoritesOnly: PropTypes.bool.isRequired,
-  sortLabel: PropTypes.string.isRequired,
-};
+
 
 export default ResultsSummary;

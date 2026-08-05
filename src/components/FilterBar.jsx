@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import CategoryFilter from "./CategoryFilter.jsx";
 import SearchBar from "./SearchBar.jsx";
 
@@ -79,29 +78,5 @@ function FilterBar({
   );
 }
 
-FilterBar.propTypes = {
-  activeFilterCount: PropTypes.number.isRequired,
-  categoryOptions: PropTypes.arrayOf(
-    PropTypes.shape({
-      label: PropTypes.string.isRequired,
-      value: PropTypes.string.isRequired,
-    }),
-  ).isRequired,
-  onCategoryChange: PropTypes.func.isRequired,
-  onClearFilters: PropTypes.func.isRequired,
-  onFavoritesOnlyChange: PropTypes.func.isRequired,
-  onSearchChange: PropTypes.func.isRequired,
-  onSortChange: PropTypes.func.isRequired,
-  searchQuery: PropTypes.string.isRequired,
-  selectedCategory: PropTypes.string.isRequired,
-  showFavoritesOnly: PropTypes.bool.isRequired,
-  sortBy: PropTypes.string.isRequired,
-  sortOptions: PropTypes.arrayOf(
-    PropTypes.shape({
-      label: PropTypes.string.isRequired,
-      value: PropTypes.string.isRequired,
-    }),
-  ).isRequired,
-};
 
 export default FilterBar;

@@ -1,4 +1,4 @@
-import PropTypes from "prop-types";
+
 import ProductCard from "./ProductCard.jsx";
 
 function ProductList({ products, favoriteIds, onToggleFavorite, onClearFilters }) {
@@ -30,22 +30,6 @@ function ProductList({ products, favoriteIds, onToggleFavorite, onClearFilters }
   );
 }
 
-ProductList.propTypes = {
-  favoriteIds: PropTypes.arrayOf(PropTypes.number).isRequired,
-  onClearFilters: PropTypes.func.isRequired,
-  onToggleFavorite: PropTypes.func.isRequired,
-  products: PropTypes.arrayOf(
-    PropTypes.shape({
-      category: PropTypes.string.isRequired,
-      description: PropTypes.string.isRequired,
-      id: PropTypes.number.isRequired,
-      image: PropTypes.string.isRequired,
-      inventoryStatus: PropTypes.string.isRequired,
-      price: PropTypes.number.isRequired,
-      rating: PropTypes.number.isRequired,
-      title: PropTypes.string.isRequired,
-    }),
-  ).isRequired,
-};
+
 
 export default ProductList;
