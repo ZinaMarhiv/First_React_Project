@@ -1,16 +1,73 @@
-# React + Vite
+# React Product Collection
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A small React application built to practice the fundamentals of React and component-based development.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Reusable `ProductCard` component
+- Product list rendered using `.map()`
+- Search products by title
+- Add or remove products from favorites
+- Conditional message when no products match
+- Modular component structure
+- Accessible favorite toggle buttons
 
-## React Compiler
+## Project Structure
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```text
+src/
+├── components/
+│   ├── ProductCard.jsx
+│   ├── ProductList.jsx
+│   └── SearchBar.jsx
+├── data/
+│   └── products.js
+├── App.jsx
+├── main.jsx
+└── index.css
+```
 
-## Expanding the Oxlint configuration
+## Technologies
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- React
+- JavaScript
+- Vite
+- CSS
+
+## Run the Project Locally
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Then open the local URL shown by Vite.
+
+## What I Learned
+
+This project helped me practice:
+
+- JSX
+- Components
+- Props
+- State with `useState`
+- Event handling
+- Rendering lists with `.map()`
+- Filtering arrays
+- Conditional rendering
+- Updating arrays without mutating state
+- Organizing React code into modules
+
+## Planned Improvements
+
+- Add product images
+- Add product categories
+- Filter products by category
+- Save favorites in local storage

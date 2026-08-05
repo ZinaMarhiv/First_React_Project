@@ -10,25 +10,19 @@ function App() {
 
 
   const filteredProducts = products.filter((product) =>
-    product.title
-      .toLowerCase()
-      .includes(search.toLowerCase())
+    product.title.toLowerCase().includes(search.toLowerCase())
   );
 
 
   function toggleFavorite(productId) {
     setFavorites((currentFavorites) => {
-
       if (currentFavorites.includes(productId)) {
        
         return currentFavorites.filter((id) => id !== productId);
       
       }
 
-      return [
-        ...currentFavorites,
-        productId,
-      ];
+      return [...currentFavorites, productId ];
     });
   }
 
@@ -36,21 +30,13 @@ function App() {
     <main>
       <h1>Product Collection</h1>
 
-      <SearchBar
-
-        search={search}
-        onSearchChange={setSearch}
-
-      />
+      <SearchBar search={search} onSearchChange={setSearch} />
 
       <p className="search-text">
         Searching for: {search || "All Products"}
       </p>
 
-      <ProductList
-        products={filteredProducts}
-        favorites={favorites}
-        onToggleFavorite={toggleFavorite}
+      <ProductList products={filteredProducts} favorites={favorites} onToggleFavorite={toggleFavorite}
       />
     </main>
   );
