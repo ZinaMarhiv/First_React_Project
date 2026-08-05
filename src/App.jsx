@@ -1,60 +1,139 @@
-import { useState } from "react";
-import SearchBar from "./components/SearchBar.jsx";
+import { startTransition, useDeferredValue, useState } from "react";
+import FilterBar from "./components/FilterBar.jsx";
 import ProductList from "./components/ProductList.jsx";
+import ResultsSummary from "./components/ResultsSummary.jsx";
 import products from "./data/products.js";
-import CategoryFilter from "./components/CategoryFilter.jsx";
+import useLocalStorage from "./hooks/useLocalStorage.js";
+import {
+  ALL_CATEGORIES,
+  DEFAULT_SORT_OPTION,
+  SORT_OPTIONS,
+  buildCategoryOptions,
+  filterProducts,
+  getSortLabel,
+} from "./utils/products.js";
 
 function App() {
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState(ALL_CATEGORIES);
+  const [sortBy, setSortBy] = useState(DEFAULT_SORT_OPTION);
+  const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
+  const [favoriteIds, setFavoriteIds] = useLocalStorage("favorite-product-ids", []);
 
-  const [search, setSearch] = useState("");
-  const [favorites, setFavorites] = useState([]);
-  const [selectedCategory, setSelectedCategory] = useState("All");
-  const categories = [ "All", ...new Set(products.map((product) => product.category)),];
+  const deferredSearchQuery = useDeferredValue(searchQuery);
+  const filteredProducts = filterProducts(products, {
+    favoriteIds,
+    query: deferredSearchQuery,
+    selectedCategory,
+    showFavoritesOnly,
+    sortBy,
+  });
+  const categoryOptions = buildCategoryOptions(products);
+  const activeFilterCount = [
+    searchQuery.trim().length > 0,
+    selectedCategory !== ALL_CATEGORIES,
+    showFavoritesOnly,
+    sortBy !== DEFAULT_SORT_OPTION,
+  ].filter(Boolean).length;
 
-  const filteredProducts = products.filter((product) => {
-  const matchesSearch = product.title
-    .toLowerCase()
-    .includes(search.toLowerCase());
+  function handleSearchChange(nextValue) {
+    startTransition(() => {
+      setSearchQuery(nextValue);
+    });
+  }
 
-  const matchesCategory =
-    selectedCategory === "All" ||
-    product.category === selectedCategory;
+  function handleCategoryChange(nextCategory) {
+    startTransition(() => {
+      setSelectedCategory(nextCategory);
+    });
+  }
 
-  return matchesSearch && matchesCategory;
-});
+  function handleSortChange(nextSortOption) {
+    setSortBy(nextSortOption);
+  }
 
+  function handleFavoritesOnlyChange() {
+    setShowFavoritesOnly((currentValue) => !currentValue);
+  }
 
-  function toggleFavorite(productId) {
-    setFavorites((currentFavorites) => {
-      if (currentFavorites.includes(productId)) {
-       
-        return currentFavorites.filter((id) => id !== productId);
-      
+  function handleClearFilters() {
+    setSearchQuery("");
+    setSelectedCategory(ALL_CATEGORIES);
+    setSortBy(DEFAULT_SORT_OPTION);
+    setShowFavoritesOnly(false);
+  }
+
+  function handleToggleFavorite(productId) {
+    setFavoriteIds((currentIds) => {
+      if (currentIds.includes(productId)) {
+        return currentIds.filter((id) => id !== productId);
       }
 
-      return [...currentFavorites, productId ];
+      return [...currentIds, productId];
     });
   }
 
   return (
-    <main>
-      <h1>Product Collection</h1>
+    <div className="app-shell">
+      <main className="page" aria-labelledby="page-title">
+        <section className="hero">
+          <div className="hero__content">
+            <p className="eyebrow">Curated gear, cleaner decisions</p>
+            <h1 id="page-title">Discover products worth keeping an eye on</h1>
+            <p className="hero__copy">
+              Explore a focused collection, narrow it down quickly, and keep your
+              favorites saved between visits.
+            </p>
+          </div>
 
-      <SearchBar search={search} onSearchChange={setSearch} />
+          <div className="hero__stats" aria-label="Collection highlights">
+            <article className="stat-card">
+              <span className="stat-card__value">{products.length}</span>
+              <span className="stat-card__label">Products</span>
+            </article>
+            <article className="stat-card">
+              <span className="stat-card__value">{categoryOptions.length - 1}</span>
+              <span className="stat-card__label">Categories</span>
+            </article>
+            <article className="stat-card">
+              <span className="stat-card__value">{favoriteIds.length}</span>
+              <span className="stat-card__label">Saved</span>
+            </article>
+          </div>
+        </section>
 
-      <CategoryFilter
-        categories={categories.filter((category) => category !== "All" )}
-        selectedCategory={selectedCategory} onCategoryChange={setSelectedCategory} 
-      />
+        <FilterBar
+          activeFilterCount={activeFilterCount}
+          categoryOptions={categoryOptions}
+          onCategoryChange={handleCategoryChange}
+          onClearFilters={handleClearFilters}
+          onFavoritesOnlyChange={handleFavoritesOnlyChange}
+          onSearchChange={handleSearchChange}
+          onSortChange={handleSortChange}
+          searchQuery={searchQuery}
+          selectedCategory={selectedCategory}
+          showFavoritesOnly={showFavoritesOnly}
+          sortBy={sortBy}
+          sortOptions={SORT_OPTIONS}
+        />
 
+        <ResultsSummary
+          favoriteCount={favoriteIds.length}
+          query={searchQuery}
+          resultCount={filteredProducts.length}
+          selectedCategory={selectedCategory}
+          showFavoritesOnly={showFavoritesOnly}
+          sortLabel={getSortLabel(sortBy)}
+        />
 
-      <p className="search-text">
-        Searching for: {search || "All Products"} | Category: {selectedCategory}
-      </p>
-
-      <ProductList products={filteredProducts} favorites={favorites} onToggleFavorite={toggleFavorite}
-      />
-    </main>
+        <ProductList
+          favoriteIds={favoriteIds}
+          onClearFilters={handleClearFilters}
+          onToggleFavorite={handleToggleFavorite}
+          products={filteredProducts}
+        />
+      </main>
+    </div>
   );
 }
 
