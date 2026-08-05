@@ -36,7 +36,7 @@ function App() {
     <main>
       <h1>Product Collection</h1>
 
-      <SearchBar4
+      <SearchBar
 
         search={search}
         onSearchChange={setSearch}
