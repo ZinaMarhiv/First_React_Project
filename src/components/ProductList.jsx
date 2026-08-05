@@ -27,6 +27,8 @@ function ProductList({
           key={product.id}
           title={product.title}
           price={product.price}
+          category={product.category}
+          image={product.image}
           isFavorite={favorites.includes(product.id)}
           onToggleFavorite={() => onToggleFavorite(product.id)
           }
