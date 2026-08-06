@@ -1,0 +1,150 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.product-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1.5rem;
+
+  
+}
+.product-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: $color-white;
+  border: 1px solid $color-border;
+  border-radius: $radius-large;
+  box-shadow: $shadow-card;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: $shadow-card-hover;
+  }
+
+  &__link {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    color: inherit;
+    text-decoration: none;
+
+    &:hover {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    &:focus-visible {
+      @include focus-ring;
+    }
+  }
+
+  &__media {
+    position: relative;
+    overflow: hidden;
+    background: $color-white;
+  }
+
+  &__content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.25rem;
+  }
+
+  &__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+}
+
+.product-image {
+  width: 100%;
+  height: 220px;
+  object-fit: contain;
+  background: $color-white;
+  padding: 1rem;
+}
+
+.product-card__media {
+  position: relative;
+  overflow: hidden;
+  background: $color-white;
+}
+
+.product-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+
+  display: inline-flex;
+  align-items: center;
+
+  padding: 0.4rem 0.75rem;
+  border-radius: $radius-pill;
+
+  background: $color-surface-muted;
+  color: $color-primary;
+
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.product-description {
+  color: $color-text-muted;
+   margin: 0.75rem 0;
+}
+
+.product-price {
+  border-radius: $radius-pill;
+  background:$color-accent;
+  padding: 0.4rem 0.75rem;
+  color: $color-primary;
+  font-size: 1.1rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.product-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.meta-chip {
+  padding: 0.55rem 0.9rem;
+  border-radius: $radius-pill;
+  background: #eef2f7;
+  color: $color-primary;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+
+
+
+@media (max-width: 960px) {
+ .product-list {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 300px), 1fr)
+  );
+  gap: 1.5rem;
+  align-items: stretch;
+}
+}
+
+
+@media (max-width: 640px) {
+  .product-card__header {
+    flex-direction: column;
+  }
+}

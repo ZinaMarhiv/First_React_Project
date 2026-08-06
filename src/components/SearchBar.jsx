@@ -1,4 +1,4 @@
-import PropTypes from "prop-types";
+
 
 function SearchBar({ searchQuery, onSearchChange }) {
   return (
@@ -20,9 +20,5 @@ function SearchBar({ searchQuery, onSearchChange }) {
   );
 }
 
-SearchBar.propTypes = {
-  onSearchChange: PropTypes.func.isRequired,
-  searchQuery: PropTypes.string.isRequired,
-};
 
 export default SearchBar;
