@@ -1,0 +1,57 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+
+.site-header {
+  background: $color-primary;
+  color: $color-white;
+}
+
+.site-header__inner {
+  width: min(1180px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 18px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.site-logo {
+  color: $color-white;
+  font-size: 20px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.site-nav {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 10px;
+  list-style: none;
+}
+
+.site-nav__link {
+  display: inline-block;
+  padding: 9px 13px;
+  border-radius: 999px;
+  color: $color-primary-light;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.site-nav__link:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: $color-white;
+}
+
+.site-nav__link--active {
+  background: $color-white;
+  color: $color-primary;
+}
+
+.site-nav__link:focus-visible,
+.site-logo:focus-visible {
+ @include focus-ring;
+}

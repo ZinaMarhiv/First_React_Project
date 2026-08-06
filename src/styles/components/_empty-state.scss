@@ -1,0 +1,25 @@
+@use "../abstracts/variables" as *;
+
+.empty-state {
+  display: grid;
+  place-items: center;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+  padding: 3rem 1.5rem;
+  text-align: center;
+  border-radius: 28px;
+  background: var(--color-surface-secondary);
+  border: 1px solid var(--color-border-subtle);
+
+  &__title {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 800;
+  }
+
+  &__copy {
+    max-width: 40ch;
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+}

@@ -1,0 +1,55 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.secondary-button,
+.favorite-button {
+  border: 0;
+  border-radius: $radius-pill;
+  padding: 0.75rem 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: $color-white;
+  color: $color-primary;
+  border: 1px solid $color-border;
+  text-decoration: none;
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+}
+
+.favorite-button {
+  width: calc(100% - 2rem);
+  margin: 0 1rem 1rem;
+  background: $color-primary;
+  color: $color-white;
+
+  &:hover {
+    transform: translateY(-1px);
+  }
+
+  &--active {
+    background: $color-accent;
+    color: $color-primary;
+  }
+}
+
+.secondary-button:focus-visible,
+.favorite-button:focus-visible {
+  @include focus-ring;
+}

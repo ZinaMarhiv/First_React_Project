@@ -1,0 +1,24 @@
+
+@use "./variables" as *;
+
+@mixin container {
+  width: min($container-width, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+@mixin focus-ring {
+  outline: 3px solid $color-accent;
+  outline-offset: 3px;
+}
+
+@mixin mobile {
+  @media (max-width: 768px) {
+    @content;
+  }
+}
+
+@mixin reduce-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}
