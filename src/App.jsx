@@ -1,60 +1,29 @@
-import { useState } from "react";
-import SearchBar from "./components/SearchBar.jsx";
-import ProductList from "./components/ProductList.jsx";
-import products from "./data/products.js";
-import CategoryFilter from "./components/CategoryFilter.jsx";
+import { Routes, Route } from "react-router-dom";
+
+import AppHeader from "./components/AppHeader.jsx";
+import ProductsPage from "./pages/ProductsPage.jsx";
+import FavoritesPage from "./pages/FavoritesPage.jsx";
+import ProductDetailsPage from "./pages/ProductDetailsPage.jsx";
+import NotFoundPage from "./pages/NotFoundPage.jsx";
 
 function App() {
-
-  const [search, setSearch] = useState("");
-  const [favorites, setFavorites] = useState([]);
-  const [selectedCategory, setSelectedCategory] = useState("All");
-  const categories = [ "All", ...new Set(products.map((product) => product.category)),];
-
-  const filteredProducts = products.filter((product) => {
-  const matchesSearch = product.title
-    .toLowerCase()
-    .includes(search.toLowerCase());
-
-  const matchesCategory =
-    selectedCategory === "All" ||
-    product.category === selectedCategory;
-
-  return matchesSearch && matchesCategory;
-});
-
-
-  function toggleFavorite(productId) {
-    setFavorites((currentFavorites) => {
-      if (currentFavorites.includes(productId)) {
-       
-        return currentFavorites.filter((id) => id !== productId);
-      
-      }
-
-      return [...currentFavorites, productId ];
-    });
-  }
-
   return (
-    <main>
-      <h1>Product Collection</h1>
+    <>
+      <AppHeader />
 
-      <SearchBar search={search} onSearchChange={setSearch} />
-
-      <CategoryFilter
-        categories={categories.filter((category) => category !== "All" )}
-        selectedCategory={selectedCategory} onCategoryChange={setSelectedCategory} 
-      />
-
-
-      <p className="search-text">
-        Searching for: {search || "All Products"} | Category: {selectedCategory}
-      </p>
-
-      <ProductList products={filteredProducts} favorites={favorites} onToggleFavorite={toggleFavorite}
-      />
-    </main>
+      <Routes>
+        <Route path="/" element={<ProductsPage />} />
+        <Route
+          path="/favorites"
+          element={<FavoritesPage />}
+        />
+        <Route
+          path="/products/:id"
+          element={<ProductDetailsPage />}
+        />
+        <Route path="*" element={<NotFoundPage />} />
+      </Routes>
+    </>
   );
 }
 

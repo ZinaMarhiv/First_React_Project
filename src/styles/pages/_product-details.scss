@@ -1,0 +1,64 @@
+@use "../abstracts/variables" as *;
+@use "../abstracts/mixins" as *;
+
+.product-details {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.9fr) minmax(0, 1.1fr);
+  gap: 2rem;
+  margin-top: 1.5rem;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+
+  &__image {
+    width: 100%;
+    min-height: 360px;
+    max-height: 520px;
+    object-fit: contain;
+    border-radius: $radius-medium;
+    background: $color-background;
+  }
+
+  &__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  &__description {
+    color: $color-text-muted;
+    line-height: 1.7;
+  }
+
+  &__meta {
+    display: grid;
+    gap: 0.9rem;
+    margin: 1.5rem 0 0;
+
+    div {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 1rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid $color-border;
+    }
+
+    dt {
+      color: $color-primary;
+      font-weight: 800;
+    }
+
+    dd {
+      margin: 0;
+      color: $color-text;
+    }
+
+    @include mobile {
+      div {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+      }
+    }
+  }
+}

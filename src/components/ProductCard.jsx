@@ -1,24 +1,87 @@
-function ProductCard({
-  title,
-  price,
-  category,
-  image,
-  isFavorite,
-  onToggleFavorite,
-}) {
-  return (
-    <article className="product-card">
-       <img className="product-image" src={image} alt={title} />
-      <h2>{title}</h2>
 
-       <p className="product-category">{category}</p>
-      <p className="product-price">${price}</p>
+import { Link } from "react-router-dom";
+import { formatCurrency } from "../utils/products.js";
 
-      <button type="button" onClick={onToggleFavorite} aria-pressed={isFavorite} >
-        {isFavorite ? "★ Remove Favorite" : "☆ Add Favorite"}
-      </button>
-    </article>
-  );
+function ProductCard({ product, isFavorite, onToggleFavorite }) {
+  const {
+    title,
+    description,
+    price,
+    category,
+    image,
+    rating,
+    inventoryStatus,
+  } = product;
+
+ return (
+  <article className="product-card">
+    <Link
+      to={`/products/${product.id}`}
+      className="product-card__link"
+    >
+      <div className="product-card__media">
+        <img
+          className="product-image"
+          src={image}
+          alt={title}
+          loading="lazy"
+        />
+
+        <span className="product-badge">
+          {category}
+        </span>
+      </div>
+
+      <div className="product-card__content">
+        <div className="product-card__header">
+          <div>
+            <h2>{title}</h2>
+
+            <p className="product-description">
+              {description}
+            </p>
+          </div>
+
+          <p className="product-price">
+            {formatCurrency(price)}
+          </p>
+        </div>
+
+        <div
+          className="product-meta"
+          aria-label={`${title} details`}
+        >
+          <span className="meta-chip">
+            Rating {rating.toFixed(1)} / 5
+          </span>
+
+          <span className="meta-chip">
+            {inventoryStatus}
+          </span>
+        </div>
+      </div>
+    </Link>
+
+    <button
+      type="button"
+      className={`favorite-button${
+        isFavorite
+          ? " favorite-button--active"
+          : ""
+      }`}
+      onClick={onToggleFavorite}
+      aria-pressed={isFavorite}
+      aria-label={
+        isFavorite
+          ? `Remove ${title} from saved items`
+          : `Save ${title}`
+      }
+    >
+      {isFavorite ? "Saved" : "Save for later"}
+    </button>
+  </article>
+);
 }
+
 
 export default ProductCard;

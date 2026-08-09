@@ -1,0 +1,51 @@
+@use "../abstracts/variables" as *;
+
+:root {
+  font-family: "Aptos", "Segoe UI Variable Text", "Segoe UI", sans-serif;
+  color: var(--color-text-primary);
+  background:
+    radial-gradient(circle at top left, var(--color-glow-warm), transparent 26%),
+    radial-gradient(circle at top right, var(--color-glow-blue), transparent 24%),
+    linear-gradient(
+      180deg,
+      var(--color-page-start) 0%,
+      var(--color-page-mid) 48%,
+      var(--color-page-end) 100%
+    );
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+}
+
+body {
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  color: $color-text;
+  background: $color-background;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+  color: $color-primary;
+  line-height: 1.2;
+}
+
+a {
+  color: inherit;
+}

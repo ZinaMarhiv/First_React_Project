@@ -1,29 +1,25 @@
-function CategoryFilter({
-  categories,selectedCategory,onCategoryChange,
-}) {
+function CategoryFilter({ categoryOptions, selectedCategory, onCategoryChange }) {
   return (
-    <div className="category-filter">
-      <label htmlFor="categorySelect">
-        Filter by category
+    <div className="field-group">
+      <label className="field-label" htmlFor="category-select">
+        Category
       </label>
 
       <select
-        id="categorySelect"
+        id="category-select"
+        className="select-input"
         value={selectedCategory}
-        onChange={(event) =>
-        onCategoryChange(event.target.value)
-        }
+        onChange={(event) => onCategoryChange(event.target.value)}
       >
-        <option value="All">All categories</option>
-
-        {categories.map((category) => (
-          <option key={category} value={category}>
-            {category}
+        {categoryOptions.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
           </option>
         ))}
       </select>
     </div>
   );
 }
+
 
 export default CategoryFilter;

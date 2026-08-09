@@ -1,0 +1,47 @@
+$color-primary: #11213b;
+$color-primary-light: #dbeafe;
+$color-accent: #fbbf24;
+
+$color-white: #ffffff;
+$color-text: #11213b;
+$color-text-muted: #64748b;
+$color-border: #d6dbe6;
+$color-background: #f4f6fb;
+
+$color-surface-primary: #ffffff;
+$color-surface-secondary: #ffffff;
+$color-surface-muted: #eef2f7;
+
+$radius-small: 8px;
+$radius-medium: 12px;
+$radius-large: 18px;
+$radius-pill: 999px;
+
+$shadow-card: 0 8px 24px rgba(17, 33, 59, 0.08);
+$shadow-card-hover: 0 14px 32px rgba(17, 33, 59, 0.14);
+
+$container-width: 1180px;
+
+:root {
+  --color-text-primary: #11213b;
+  --color-text-secondary: #475569;
+  --color-text-muted: #64748b;
+
+  --color-brand-primary: #11213b;
+  --color-brand-secondary: #2563eb;
+  --color-brand-accent: #fbbf24;
+
+  --color-page-start: #fff7ed;
+  --color-page-mid: #f4f6fb;
+  --color-page-end: #eaf2ff;
+
+  --color-glow-warm: rgba(251, 191, 36, 0.2);
+  --color-glow-blue: rgba(96, 165, 250, 0.22);
+
+  --color-surface-primary: #ffffff;
+  --color-surface-secondary: #ffffff;
+  --color-surface-muted: #eef2f7;
+
+  --color-border-subtle: #d6dbe6;
+  --color-shadow-focus: rgba(37, 99, 235, 0.22);
+}
