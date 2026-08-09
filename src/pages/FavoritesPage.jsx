@@ -1,6 +1,7 @@
 import ProductList from "../components/ProductList.jsx";
 import LoadingState from "../components/LoadingState.jsx";
 import ErrorState from "../components/ErrorState.jsx";
+import FavoritesEmptyState from "../components/FavoritesEmptyState";
 
 import useProducts from "../hooks/useProducts.js";
 import useFavorites from "../hooks/useFavorites.js";
@@ -36,9 +37,7 @@ function FavoritesPage() {
     favoriteIds.includes(product.id)
   );
 
-  function handleClearFilters() {
-    // Placeholder
-  }
+  
 
   return (
     <div className="app-shell">
@@ -59,12 +58,16 @@ function FavoritesPage() {
         </section>
 
         <section className="favorites-content">
+          {favoriteProducts.length === 0 ? (
+            <FavoritesEmptyState />
+          ) : (
             <ProductList
               products={favoriteProducts}
               favoriteIds={favoriteIds}
               onToggleFavorite={toggleFavorite}
-              onClearFilters={handleClearFilters}
+              onClearFilters={() => {}}
             />
+          )}
           </section>
       </main>
     </div>
