@@ -1,8 +1,16 @@
 
 import { Link } from "react-router-dom";
 import { formatCurrency } from "../utils/products.js";
-
+import { useCart } from "../context/CartContext.jsx";
+import { useToast } from "../hooks/useToast.js";
 function ProductCard({ product, isFavorite, onToggleFavorite }) {
+ 
+ const { addToCart } = useCart();
+ const { showToast } = useToast();
+ function handleAddToCart() {
+  addToCart(product);
+  showToast(product.title);
+}
   const {
     title,
     description,
@@ -61,6 +69,15 @@ function ProductCard({ product, isFavorite, onToggleFavorite }) {
         </div>
       </div>
     </Link>
+
+    <button
+      type="button"
+      className="add-cart-button"
+      onClick={handleAddToCart}
+    >
+      Add to Cart
+    </button>
+
 
     <button
       type="button"

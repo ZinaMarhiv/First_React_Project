@@ -1,5 +1,5 @@
 import { Routes, Route } from "react-router-dom";
-
+import CartPage from "./pages/CartPage.jsx";
 import AppHeader from "./components/AppHeader.jsx";
 import ProductsPage from "./pages/ProductsPage.jsx";
 import FavoritesPage from "./pages/FavoritesPage.jsx";
@@ -21,6 +21,7 @@ function App() {
           path="/products/:id"
           element={<ProductDetailsPage />}
         />
+        <Route path="/cart" element={<CartPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </>

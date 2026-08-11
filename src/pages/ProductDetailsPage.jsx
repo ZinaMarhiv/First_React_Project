@@ -3,14 +3,22 @@ import { useNavigate, useParams } from "react-router-dom";
 import ErrorState from "../components/ErrorState.jsx";
 import LoadingState from "../components/LoadingState.jsx";
 
+import { useCart } from "../context/CartContext.jsx";
+import { useToast } from "../hooks/useToast.js";
+
 import useFavorites from "../hooks/useFavorites.js";
 import useProduct from "../hooks/useProduct.js";
 
 import { formatCurrency } from "../utils/products.js";
 
+
+
 function ProductDetailsPage() {
   const navigate = useNavigate();
   const { id } = useParams();
+
+
+  const { showToast } = useToast();
 
   const {
     product,
@@ -23,6 +31,8 @@ function ProductDetailsPage() {
     favoriteIds,
     toggleFavorite,
   } = useFavorites();
+
+  const { addToCart } = useCart();
 
   if (loading) {
     return <LoadingState />;
@@ -39,6 +49,11 @@ function ProductDetailsPage() {
   }
 
   const isFavorite = favoriteIds.includes(product.id);
+
+    function handleAddToCart() {
+        addToCart(product);
+        showToast(product.title);
+      }
 
   return (
     <div className="app-shell">
@@ -86,6 +101,14 @@ function ProductDetailsPage() {
                 <dd>{product.inventoryStatus}</dd>
               </div>
             </dl>
+
+            <button
+              type="button"
+              className="add-cart-button"
+              onClick={handleAddToCart}
+            >
+              Add to Cart
+            </button>
 
             <button
               type="button"

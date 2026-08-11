@@ -12,12 +12,13 @@
 @use "./components/filters";
 @use "./components/results-summary";
 @use "./components/empty-state";
+@use "./components/toast";
 
 @use "./pages/status";
 @use "./pages/product-details";
 @use "./pages/favorites";
 @use "./pages/products";
-
+@use "./pages/cart";
 
 
 
